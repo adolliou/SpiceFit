@@ -1102,8 +1102,8 @@ class FitResults:
             x, y = np.meshgrid(np.arange(self.spectral_window.data.shape[3]),
                                np.arange(self.spectral_window.data.shape[2]))
             if sigma_error is not None:
-                data_radiance       = a["radiance"]["results"].to(Constants.conventional_radiance_units).value
-                sigma_radiance      = a["radiance"]["sigma"].to(Constants.conventional_radiance_units).value
+                data_radiance       = np.squeeze(a["radiance"]["results"].to(Constants.conventional_radiance_units).value)
+                sigma_radiance      = np.squeeze(a["radiance"]["sigma"].to(Constants.conventional_radiance_units).value)
 
                 bad_pixels = np.array(
                     np.abs(data_radiance) * sigma_error < np.abs(sigma_radiance), dtype=bool

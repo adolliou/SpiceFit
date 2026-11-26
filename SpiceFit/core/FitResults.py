@@ -1086,8 +1086,8 @@ class FitResults:
             else:
                 cmap = mpl.colormaps.get_cmap("viridis")
         cmap.set_bad('black')
-        a = self.components_results[line]["coeffs"]
-        w_xy = self.spectral_window.w_xy
+        a               = self.components_results[line]["coeffs"]
+        w_xy            = self.spectral_window.w_xy
 
         if param == "chi2":
             data = np.squeeze(self.components_results["chi2"]["coeffs"]["chi2"]["results"])
@@ -1101,11 +1101,14 @@ class FitResults:
 
             x, y = np.meshgrid(np.arange(self.spectral_window.data.shape[3]),
                                np.arange(self.spectral_window.data.shape[2]))
+            if sigma_error is not None:
+                data_radiance       = a["radiance"]["results"].to(Constants.conventional_radiance_units).value
+                sigma_radiance      = a["radiance"]["sigma"].to(Constants.conventional_radiance_units).value
 
-            bad_pixels = np.array(
-                np.abs(data) * sigma_error < np.abs(data_err), dtype=bool
-            )
-            data[bad_pixels] = np.nan
+                bad_pixels = np.array(
+                    np.abs(data_radiance) * sigma_error < np.abs(sigma_radiance), dtype=bool
+                )
+                data[bad_pixels] = np.nan
 
             if (param == "delta_x") or (param == "velocity") or (param == "x"):
                 if doppler_mediansubtraction:
